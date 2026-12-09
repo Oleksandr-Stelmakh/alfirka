@@ -47,7 +47,7 @@ class OrderCardImageService
 
         // Висота картки залежить від кількості товарів.
         $headerHeight = 190;
-        $itemHeight = 245;
+        $itemHeight = 275;
         $footerHeight = 420;
 
         $height = $headerHeight
@@ -253,14 +253,16 @@ class OrderCardImageService
         }
 
         if (!empty($item['flowers_count'])) {
-            $this->drawText(
+            $this->drawWrappedText(
                 $image,
                 'Кількість квітів: ' . $item['flowers_count'],
                 $textX,
                 $top + 170,
                 19,
                 $this->regularFont,
-                $muted
+                $muted,
+                800,
+                2
             );
         }
 
@@ -274,7 +276,7 @@ class OrderCardImageService
             $image,
             'Кількість: ' . $quantity . ' шт.',
             $textX,
-            $top + 210,
+            $top + 235,
             19,
             $this->regularFont,
             $dark
@@ -288,7 +290,7 @@ class OrderCardImageService
                 . number_format($totalPrice, 0, ',', ' ')
                 . ' грн',
             $right - 370,
-            $top + 210,
+            $top + 235,
             19,
             $this->boldFont,
             $accent
