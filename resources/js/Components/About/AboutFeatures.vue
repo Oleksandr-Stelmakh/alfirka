@@ -15,11 +15,14 @@
                     :description="feature.description"
                 >
                     <div
-                        class="flex h-28 items-center justify-center bg-rose-50 dark:bg-rose-950/30"
+                        class="h-60 overflow-hidden bg-rose-50 dark:bg-rose-950/30"
                     >
-                        <span class="text-4xl" aria-hidden="true">
-                            {{ feature.icon }}
-                        </span>
+                        <img
+                            :src="feature.image"
+                            :alt="feature.title"
+                            class="h-full w-full object-cover object-[center_55%]"
+                            loading="lazy"
+                        />
                     </div>
                 </FeatureCard>
             </div>
@@ -32,27 +35,32 @@ import Container from "@/Components/Common/Container.vue";
 import SectionHeader from "@/Components/UI/SectionHeader.vue";
 import FeatureCard from "@/Components/UI/FeatureCard.vue";
 
+import floralAesthetics from "@/Assets/images-optimized/about-features/floral-aesthetics-q80.webp";
+import attentionToDetail from "@/Assets/images-optimized/about-features/attention to detail-q80.webp";
+import giftWithEmotion from "@/Assets/images-optimized/about-features/gift with emotion-q80.webp";
+import reasonsToVisit from "@/Assets/images-optimized/about-features/reasons to visit-q80.webp";
+
 const features = [
     {
-        icon: "🌷",
+        image: floralAesthetics,
         title: "Квіткова естетика",
         description:
             "Композиції, натхненні красою квітів і ніжністю природних відтінків.",
     },
     {
-        icon: "🤲",
+        image: attentionToDetail,
         title: "Увага до деталей",
         description:
             "Важливі не лише загальний вигляд букета, а й охайність оформлення та подачі.",
     },
     {
-        icon: "🎁",
+        image: giftWithEmotion,
         title: "Подарунок з емоцією",
         description:
             "Незвичайний спосіб привітати близьку людину, подякувати або зробити приємний сюрприз.",
     },
     {
-        icon: "☕",
+        image: reasonsToVisit,
         title: "Більше приводів завітати",
         description:
             "Окрім букетів, в Alfirka можна завітати на каву та провести приємний час.",
