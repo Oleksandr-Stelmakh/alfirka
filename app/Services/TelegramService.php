@@ -114,6 +114,12 @@ class TelegramService
             'UTF-8'
         );
 
+        $deliveryMethod = match ($order['delivery_method'] ?? '') {
+            'pickup' => 'Самовиніс',
+            'nova_poshta' => 'Доставка Новою поштою',
+            default => 'Не вказано',
+        };
+
         $message = "🌸 <b>Нове замовлення №"
             . (int) ($order['order_id'] ?? 0)
             . "!</b>\n";
@@ -134,6 +140,10 @@ class TelegramService
 
         $message .= "📧 <b>Електронна пошта:</b> "
             . $escape($order['email'] ?? '—')
+            . "\n";
+
+        $message .= "🚚 <b>Спосіб доставки:</b> "
+            . $escape($deliveryMethod)
             . "\n";
 
         $message .= "~~~~~~~~~~~~~~~~~~~~~~\n";

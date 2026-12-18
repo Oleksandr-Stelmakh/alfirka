@@ -44,6 +44,30 @@
                             Завітайте самі, зустріньтеся з друзями або поєднайте
                             вибір подарунка з маленьким кавовим відпочинком.
                         </p>
+                        
+                        <div>
+                            <p class="mb-1 font-medium">
+                                Завітайте до нас за адресою:
+                            </p>
+
+                            <ul class="list-disc space-y-1 pl-6">
+                                <li>
+                                    <a
+                                        href="https://www.google.com/maps/place/Alfirka/@48.9291468,24.7355377,17z/data=!3m1!4b1!4m6!3m5!1s0x4730c1d73dac6591:0xea6ab26222555f05!8m2!3d48.9291468!4d24.7355377!16s%2Fg%2F11zbgjzr_w?entry=ttu"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-teal-700 underline decoration-teal-400 underline-offset-4 transition hover:text-teal-500 dark:text-teal-300 dark:hover:text-teal-400"
+                                    >
+                                        м. Івано-Франківськ, вул. Молодіжна, 52
+                                        <lucide-map-pin
+                                            class="ml-1 inline-block h-4 w-4"
+                                        />
+                                    </a>
+                                </li>
+
+                                <li>Кав'ярня Alfirka</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>

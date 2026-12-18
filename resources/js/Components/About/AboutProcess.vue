@@ -31,12 +31,24 @@
                 </article>
             </div>
 
-            <p
-                class="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-gray-500 dark:text-gray-400"
+            <div
+                class="mx-auto mt-8 max-w-3xl text-sm leading-7 text-gray-500 dark:text-gray-400"
             >
-                Деталі виробництва, склад та особливості приготування уточнимо
-                перед публікацією остаточного тексту.
-            </p>
+                <p class="mb-2 text-center font-semibold">Склад нашої продукції:</p>
+
+                <ul class="list-disc pl-6">
+                    <li>Яблучний сік</li>
+                    <li>Цукор</li>
+                    <li>Альбумін (пастеризований білок)</li>
+                    <li>Агар-агар</li>
+                    <li>
+                        Харчові барвники (індивідуально можна зробити на
+                        натуральних барвниках, вкажіть в коментарі до
+                        замовлення)
+                    </li>
+                    <li>Карамельний сироп</li>
+                </ul>
+            </div>
         </Container>
     </section>
 </template>

@@ -57,6 +57,49 @@
                     :description="item.description"
                 />
             </div>
+
+            <!-- Разделитель -->
+            <div class="my-24 mb-1">
+                <div class="flex items-center gap-6">
+                    <div
+                        class="h-px flex-1 bg-linear-to-r from-transparent via-white/70 to-white/70"
+                    ></div>
+
+                    <h2
+                        class="shrink-0 text-2xl font-semibold text-white sm:text-3xl"
+                    >
+                        Alfirka Coffee
+                    </h2>
+
+                    <div
+                        class="h-px flex-1 bg-linear-to-l from-transparent via-white/70 to-white/70"
+                    ></div>
+                </div>
+
+                <div
+                    class="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 sm:text-base"
+                >
+                    <p class="mb-1 font-medium text-white/90">
+                        Завітайте до нас за адресою:
+                    </p>
+
+                    <ul class="list-none space-y-1 pl-6">
+                        <li>
+                            <a
+                                href="https://www.google.com/maps/place/Alfirka/@48.9291468,24.7355377,17z/data=!3m1!4b1!4m6!3m5!1s0x4730c1d73dac6591:0xea6ab26222555f05!8m2!3d48.9291468!4d24.7355377!16s%2Fg%2F11zbgjzr_w?entry=ttu"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-teal-300 underline decoration-teal-400 underline-offset-4 transition hover:text-teal-400"
+                            >
+                                м. Івано-Франківськ, вул. Молодіжна, 52
+                                <lucide-map-pin
+                                    class="ml-1 inline-block h-4 w-4"
+                                />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </Container>
     </section>
 </template>

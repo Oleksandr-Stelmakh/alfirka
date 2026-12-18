@@ -26,17 +26,17 @@
      <!-- Open Graph -->
     <meta property="og:title" content="Alfirka" />
     <meta property="og:description" content="Зефірні букети ручної роботи та ароматна кава — створюємо солодкі моменти для особливих людей." />
-    <meta property="og:image" content="/og-image.webp" />
+    <meta property="og:image" content="/og-image.webp" /> 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://alfirka.org" />
-    <!-- <meta property="og:image" content="https://alfirka.org/og-image.heic" /> -->
+    <meta property="og:url" content="https://alfirka.com.ua" />
+    <!-- <meta property="og:image" content="https://alfirka.com.ua/og-image.webp" /> -->
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Alfirka" />
     <meta name="twitter:description" content="Зефірні букети ручної роботи та ароматна кава — створюємо солодкі моменти для особливих людей." />
     <meta name="twitter:image" content="/og-image.webp" />
-    <!-- <meta name="twitter:image" content="https://alfirka.org/og-image.heic" /> -->
+    <!-- <meta name="twitter:image" content="https://alfirka.com.ua/og-image.webp" /> -->
 
     @routes
     @vite('resources/js/app.js')

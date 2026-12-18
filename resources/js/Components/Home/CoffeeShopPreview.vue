@@ -4,8 +4,7 @@
             <SectionHeader
                 badge="☕️ Alfirka Coffee"
                 title="Завітайте на чашечку кави"
-                description="Затишна кав'ярня, де можна відпочити, насолодитися ароматною кавою та приємною атмосферою. 
-                             Завітайте до Alfirka Coffee за адресою: м. Івано-Франківськ, вул. Молодіжна, 52."
+                description="Затишна кав'ярня, де можна відпочити, насолодитися ароматною кавою та приємною атмосферою."
             />
 
             <div
@@ -41,7 +40,7 @@
                     <div class="absolute inset-0 bg-black/35"></div>
 
                     <div
-                        class="relative z-10 flex items-center p-8 sm:p-12 lg:p-16"
+                        class="relative z-10 flex items-center p-6 sm:p-12 lg:p-16"
                     >
                         <div class="max-w-lg">
                             <h3
@@ -50,11 +49,22 @@
                                 Місце для приємних моментів
                             </h3>
 
-                            <p class="mt-5 text-base text-gray-300">
+                            <p class="mt-5 text-base text-gray-200">
                                 Завітайте до Alfirka Coffee, щоб зробити паузу,
                                 випити улюблену каву та просто провести час у
-                                затишній атмосфері.
+                                затишній атмосфері. За адресою:
                             </p>
+                            <a
+                                href="https://www.google.com/maps/place/Alfirka/@48.9291468,24.7355377,17z/data=!3m1!4b1!4m6!3m5!1s0x4730c1d73dac6591:0xea6ab26222555f05!8m2!3d48.9291468!4d24.7355377!16s%2Fg%2F11zbgjzr_w?entry=ttu"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-teal-400 underline decoration-teal-400 underline-offset-4 transition hover:text-teal-500"
+                            >
+                                м. Івано-Франківськ, вул. Молодіжна, 52
+                                <lucide-map-pin
+                                    class="ml-1 inline-block h-4 w-4"
+                                />
+                            </a>
 
                             <Link :href="route('coffee-shop')">
                                 <Button

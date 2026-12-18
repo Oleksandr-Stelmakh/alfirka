@@ -45,7 +45,7 @@
             <div>
                 <label
                     for="order-name"
-                    class="block text-sm font-medium text-violet-800 dark:text-violet-200"
+                    class="inline-block text-sm font-medium text-violet-800 dark:text-violet-200"
                 >
                     Ваше ім'я
                 </label>
@@ -57,7 +57,7 @@
                     autocomplete="name"
                     maxlength="100"
                     placeholder="Наприклад, Олександр"
-                    class="mt-2 w-full rounded-xl border bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500"
+                    class="mt-2 w-full rounded-xl border bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 hover:placeholder:text-violet-400 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500"
                     :class="
                         errors.name
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 dark:border-red-500 dark:focus:ring-red-900'
@@ -75,7 +75,7 @@
             <div>
                 <label
                     for="order-phone"
-                    class="block text-sm font-medium text-violet-800 dark:text-violet-200"
+                    class="inline-block text-sm font-medium text-violet-800 dark:text-violet-200"
                 >
                     Номер телефону
                 </label>
@@ -87,7 +87,7 @@
                     autocomplete="tel"
                     maxlength="20"
                     placeholder="+380..."
-                    class="mt-2 w-full rounded-xl border bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500"
+                    class="mt-2 w-full rounded-xl border bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 hover:placeholder:text-violet-400 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500"
                     :class="
                         errors.phone
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 dark:border-red-500 dark:focus:ring-red-900'
@@ -105,7 +105,7 @@
             <div>
                 <label
                     for="order-email"
-                    class="block text-sm font-medium text-violet-800 dark:text-violet-200"
+                    class="inline-block text-sm font-medium text-violet-800 dark:text-violet-200"
                 >
                     Email
                 </label>
@@ -117,7 +117,7 @@
                     autocomplete="email"
                     maxlength="255"
                     placeholder="example@gmail.com"
-                    class="mt-2 w-full rounded-xl border bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500"
+                    class="mt-2 w-full rounded-xl border bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 hover:placeholder:text-violet-400 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500"
                     :class="
                         errors.email
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 dark:border-red-500 dark:focus:ring-red-900'
@@ -131,15 +131,99 @@
                 </p>
             </div>
 
+            <!-- Спосіб доставки -->
+            <div>
+                <p
+                    class="block text-sm font-medium text-violet-800 dark:text-violet-200"
+                >
+                    Спосіб доставки
+                </p>
+
+                <div class="mt-3 space-y-3">
+                    <label
+                        class="flex cursor-pointer items-center gap-3 rounded-xl border border-violet-200 bg-white px-4 py-3 transition dark:border-violet-700 dark:bg-violet-900"
+                        :class="
+                            form.delivery_method === 'pickup'
+                                ? 'border-violet-500 bg-violet-50 dark:border-violet-400 dark:bg-violet-900/80'
+                                : ''
+                        "
+                    >
+                        <input
+                            type="checkbox"
+                            :checked="form.delivery_method === 'pickup'"
+                            class="h-5 w-5 appearance-none rounded-full border-2 border-violet-300 bg-white hover:border-violet-400 checked:border-violet-500 checked:bg-green-500 dark:border-violet-500 dark:bg-violet-900 dark:checked:border-violet-400"
+                            @change="selectDelivery('pickup')"
+                        />
+
+                        <span
+                            class="text-sm font-medium text-violet-800 dark:text-violet-200"
+                        >
+                            Самовиніс
+                        </span>
+                    </label>
+
+                    <label
+                        class="flex cursor-pointer items-center gap-3 rounded-xl border border-violet-200 bg-white px-4 py-3 transition dark:border-violet-700 dark:bg-violet-900"
+                        :class="
+                            form.delivery_method === 'nova_poshta'
+                                ? 'border-violet-500 bg-violet-50 dark:border-violet-400 dark:bg-violet-900/80'
+                                : ''
+                        "
+                    >
+                        <input
+                            type="checkbox"
+                            :checked="form.delivery_method === 'nova_poshta'"
+                            class="h-5 w-5 appearance-none rounded-full border-2 border-violet-300 bg-white hover:border-violet-400 checked:border-violet-500 checked:bg-green-500 dark:border-violet-500 dark:bg-violet-900 dark:checked:border-violet-400"
+                            @change="selectDelivery('nova_poshta')"
+                        />
+
+                        <span
+                            class="text-sm font-medium text-violet-800 dark:text-violet-200"
+                        >
+                            Доставка Новою поштою
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Підказка для самовивозу -->
+                <div
+                    v-if="form.delivery_method === 'pickup'"
+                    class="mt-3 rounded-xl border border-green-200 bg-green-50/80 p-4 text-sm leading-relaxed text-green-800 dark:border-green-800 dark:bg-green-950/30 dark:text-green-300"
+                >
+                    Вкажіть у коментарі до замовлення бажану дату та час
+                    отримання замовлення. Ми вам зателефонуємо для узгодження
+                    деталей.
+                </div>
+
+                <!-- Підказка для Нової пошти -->
+                <div
+                    v-if="form.delivery_method === 'nova_poshta'"
+                    class="mt-3 rounded-xl border border-green-200 bg-green-50/80 p-4 text-sm leading-relaxed text-green-800 dark:border-green-800 dark:bg-green-950/30 dark:text-green-300"
+                >
+                    При замовленні новою поштою оплата 100% перед відправкою,
+                    так як кожне замовлення індивідуальне. Вкажіть у коментарі
+                    до замовлення: населений пункт, номер відділення Нової
+                    пошти, номер телефону, ПІБ. Ми вам зателефонуємо для
+                    узгодження деталей.
+                </div>
+
+                <p
+                    v-if="errors.delivery_method"
+                    class="mt-2 text-sm text-red-500"
+                >
+                    {{ errors.delivery_method }}
+                </p>
+            </div>
+
             <!-- Коментар -->
             <div>
                 <label
                     for="order-comment"
-                    class="block text-sm font-medium text-violet-800 dark:text-violet-200"
+                    class="inline-block text-sm font-medium text-violet-800 dark:text-violet-200"
                 >
                     Коментар
                     <span class="font-normal text-violet-400">
-                        (необов'язково)
+                        <!-- (необов'язково) -->
                     </span>
                 </label>
 
@@ -149,7 +233,7 @@
                     rows="4"
                     maxlength="1000"
                     placeholder="Наприклад, бажана дата отримання..."
-                    class="mt-2 w-full resize-none rounded-xl border border-violet-200 bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 focus:border-violet-500 focus:ring-2 focus:ring-purple-200 dark:border-violet-700 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500 dark:focus:ring-violet-800"
+                    class="mt-2 w-full resize-none rounded-xl border border-violet-200 bg-white px-4 py-3 text-violet-900 outline-none transition placeholder:text-violet-300 hover:placeholder:text-violet-400 focus:border-violet-500 focus:ring-2 focus:ring-purple-200 dark:border-violet-700 dark:bg-violet-900 dark:text-white dark:placeholder:text-violet-500 dark:focus:ring-violet-800"
                 ></textarea>
             </div>
 
@@ -201,6 +285,7 @@ const form = reactive({
     name: "",
     phone: "",
     email: "",
+    delivery_method: "",
     comment: "",
 });
 
@@ -208,6 +293,7 @@ const errors = reactive({
     name: "",
     phone: "",
     email: "",
+    delivery_method: "",
     general: "",
 });
 
@@ -216,10 +302,19 @@ function clearError(field) {
     errors.general = "";
 }
 
+function selectDelivery(method) {
+    // Повторне натискання знімає вибір.
+    form.delivery_method = form.delivery_method === method ? "" : method;
+
+    errors.delivery_method = "";
+    errors.general = "";
+}
+
 function validateForm() {
     errors.name = "";
     errors.phone = "";
     errors.email = "";
+    errors.delivery_method = "";
     errors.general = "";
 
     // Ім'я
@@ -247,7 +342,17 @@ function validateForm() {
         errors.email = "Введіть коректний Email";
     }
 
-    return !errors.name && !errors.phone && !errors.email;
+    // Спосіб доставки
+    if (!form.delivery_method) {
+        errors.delivery_method = "Оберіть спосіб доставки";
+    }
+
+    return (
+        !errors.name &&
+        !errors.phone &&
+        !errors.email &&
+        !errors.delivery_method
+    );
 }
 
 function submitForm() {
@@ -276,6 +381,7 @@ function submitForm() {
             name: form.name.trim(),
             phone: form.phone.trim(),
             email: form.email.trim(),
+            delivery_method: form.delivery_method,
             comment: form.comment.trim(),
 
             // Передаємо всі позиції кошика.
@@ -299,11 +405,13 @@ function submitForm() {
                 form.name = "";
                 form.phone = "";
                 form.email = "";
+                form.delivery_method = "";
                 form.comment = "";
 
                 errors.name = "";
                 errors.phone = "";
                 errors.email = "";
+                errors.delivery_method = "";
                 errors.general = "";
 
                 emit(
@@ -316,10 +424,14 @@ function submitForm() {
                 errors.name = serverErrors.name || "";
                 errors.phone = serverErrors.phone || "";
                 errors.email = serverErrors.email || "";
+                errors.delivery_method = serverErrors.delivery_method || "";
 
                 // Інші помилки сервера, наприклад помилки позицій кошика.
                 const otherError = Object.entries(serverErrors).find(
-                    ([key]) => !["name", "phone", "email"].includes(key),
+                    ([key]) =>
+                        !["name", "phone", "email", "delivery_method"].includes(
+                            key,
+                        ),
                 );
 
                 errors.general = otherError ? otherError[1] : "";

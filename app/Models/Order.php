@@ -14,6 +14,7 @@ class Order extends Model
         'phone',
         'email',
         'comment',
+        'delivery_method',
 
         // Старые поля оставляем для совместимости.
         'product_variant_id',

@@ -47,8 +47,8 @@ class OrderCardImageService
 
         // Висота картки залежить від кількості товарів.
         $headerHeight = 190;
-        $itemHeight = 275;
-        $footerHeight = 420;
+        $itemHeight = 310;
+        $footerHeight = 520;
 
         $height = $headerHeight
             + (count($items) * $itemHeight)
@@ -79,8 +79,8 @@ class OrderCardImageService
                 $image,
                 'НОВЕ ЗАМОВЛЕННЯ',
                 $this->padding,
-                75,
-                34,
+                78,
+                37,
                 $this->boldFont,
                 $accent
             );
@@ -89,8 +89,8 @@ class OrderCardImageService
                 $image,
                 'Замовлення №' . ($order['order_id'] ?? '—'),
                 $this->padding,
-                125,
-                25,
+                130,
+                28,
                 $this->regularFont,
                 $dark
             );
@@ -98,9 +98,9 @@ class OrderCardImageService
             $this->drawText(
                 $image,
                 'Дата: ' . ($order['date_time'] ?? '—'),
-                $this->width - 430,
-                125,
-                20,
+                $this->width - 460,
+                130,
+                22,
                 $this->regularFont,
                 $muted
             );
@@ -222,8 +222,8 @@ class OrderCardImageService
             $image,
             $title,
             $textX,
-            $top + 53,
-            25,
+            $top + 58,
+            28,
             $this->boldFont,
             $dark,
             650,
@@ -234,8 +234,8 @@ class OrderCardImageService
             $image,
             'Варіант: ' . ($item['variant_name'] ?? '—'),
             $textX,
-            $top + 105,
-            19,
+            $top + 140,
+            22,
             $this->regularFont,
             $muted
         );
@@ -245,8 +245,8 @@ class OrderCardImageService
                 $image,
                 'Коробка: ' . $item['box_size'],
                 $textX,
-                $top + 140,
-                19,
+                $top + 175,
+                22,
                 $this->regularFont,
                 $muted
             );
@@ -257,8 +257,8 @@ class OrderCardImageService
                 $image,
                 'Кількість квітів: ' . $item['flowers_count'],
                 $textX,
-                $top + 170,
-                19,
+                $top + 210,
+                22,
                 $this->regularFont,
                 $muted,
                 800,
@@ -276,8 +276,8 @@ class OrderCardImageService
             $image,
             'Кількість: ' . $quantity . ' шт.',
             $textX,
-            $top + 235,
-            19,
+            $top + 275,
+            22,
             $this->regularFont,
             $dark
         );
@@ -289,9 +289,9 @@ class OrderCardImageService
                 . ' = '
                 . number_format($totalPrice, 0, ',', ' ')
                 . ' грн',
-            $right - 370,
-            $top + 235,
-            19,
+            $right - 420,
+            $top + 275,
+            22,
             $this->boldFont,
             $accent
         );
@@ -407,7 +407,7 @@ class OrderCardImageService
     }
 
     /**
-     * Малює нижню частину: покупець, коментар та підсумок.
+     * Малює нижню частину: покупець, доставка, коментар та підсумок.
      */
     private function drawFooter(
         $image,
@@ -427,67 +427,86 @@ class OrderCardImageService
             $left,
             $top,
             $right,
-            $top + 300,
+            $top + 390,
             $white
         );
 
         $x = $left + 24;
-        $y = $top + 42;
+        $y = $top + 48;
 
         $this->drawText(
             $image,
             'ДАНІ ПОКУПЦЯ',
             $x,
             $y,
-            21,
+            24,
             $this->boldFont,
             $accent
         );
 
-        $y += 42;
+        $y += 48;
 
         $this->drawText(
             $image,
             'Ім’я: ' . ($order['name'] ?? '—'),
             $x,
             $y,
-            19,
+            22,
             $this->regularFont,
             $dark
         );
 
-        $y += 34;
+        $y += 40;
 
         $this->drawText(
             $image,
             'Телефон: ' . ($order['phone'] ?? '—'),
             $x,
             $y,
-            19,
+            22,
             $this->regularFont,
             $dark
         );
 
-        $y += 34;
+        $y += 40;
 
         $this->drawText(
             $image,
             'Електронна пошта: ' . ($order['email'] ?? '—'),
             $x,
             $y,
-            19,
+            22,
             $this->regularFont,
             $dark
         );
 
-        $y += 42;
+        $y += 40;
+
+        // Спосіб доставки.
+        $deliveryMethod = match ($order['delivery_method'] ?? '') {
+            'pickup' => 'Самовиніс',
+            'nova_poshta' => 'Доставка Новою поштою',
+            default => 'Не вказано',
+        };
+
+        $this->drawText(
+            $image,
+            'Спосіб доставки: ' . $deliveryMethod,
+            $x,
+            $y,
+            22,
+            $this->boldFont,
+            $dark
+        );
+
+        $y += 48;
 
         $this->drawText(
             $image,
             'Коментар:',
             $x,
             $y,
-            18,
+            20,
             $this->boldFont,
             $muted
         );
@@ -495,12 +514,12 @@ class OrderCardImageService
         $this->drawWrappedText(
             $image,
             $order['comment'] ?: 'Не вказано',
-            $x + 155,
+            $x + 170,
             $y,
-            18,
+            20,
             $this->regularFont,
             $dark,
-            760,
+            740,
             2
         );
 
@@ -515,9 +534,9 @@ class OrderCardImageService
         imagefilledrectangle(
             $image,
             $left,
-            $top + 315,
+            $top + 405,
             $right,
-            $top + 390,
+            $top + 490,
             $soft
         );
 
@@ -525,8 +544,8 @@ class OrderCardImageService
             $image,
             'РАЗОМ ДО СПЛАТИ',
             $x,
-            $top + 360,
-            22,
+            $top + 458,
+            24,
             $this->boldFont,
             $dark
         );
@@ -534,9 +553,9 @@ class OrderCardImageService
         $this->drawText(
             $image,
             $total . ' грн',
-            $right - 300,
-            $top + 365,
-            30,
+            $right - 320,
+            $top + 462,
+            32,
             $this->boldFont,
             $accent
         );

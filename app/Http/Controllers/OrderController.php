@@ -26,6 +26,7 @@ class OrderController extends Controller
             'phone' => $order->phone,
             'email' => $order->email,
             'comment' => $order->comment,
+            'delivery_method' => $order->delivery_method,
 
             'total_price' => $order->total_price,
 

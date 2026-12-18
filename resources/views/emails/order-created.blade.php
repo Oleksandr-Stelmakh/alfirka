@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -8,6 +7,14 @@
 </head>
 
 <body style="margin:0; padding:24px 10px; background-color:#f7f3f0; font-family:Arial, sans-serif; color:#39312e;">
+
+    @php
+        $deliveryMethod = match ($order['delivery_method'] ?? '') {
+            'pickup' => 'Самовиніс',
+            'nova_poshta' => 'Доставка Новою поштою',
+            default => 'Не вказано',
+        };
+    @endphp
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
@@ -58,6 +65,20 @@
                                     {{ $order['email'] }}
                                 </a>
                             </p>
+                        </td>
+                    </tr>
+
+                    <!-- Спосіб доставки -->
+                    <tr>
+                        <td style="padding:10px 24px 15px;">
+                            <div style="padding:15px 16px; background:#f3f8f1; border:1px solid #dcebd7; border-radius:10px;">
+                                <p style="margin:0; font-size:16px;">
+                                    <strong>Спосіб доставки:</strong>
+                                    <span style="color:#477b42; font-weight:bold;">
+                                        {{ $deliveryMethod }}
+                                    </span>
+                                </p>
+                            </div>
                         </td>
                     </tr>
 

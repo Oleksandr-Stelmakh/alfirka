@@ -46,7 +46,7 @@
                         незабутнім смаком та прихопити для рідних чи друзів
                         приємний подаруночок.
                     </p>
-                    
+
                     <!-- Відгуки про Alfirka -->
                     <a
                         href="https://list.in.ua/%D0%A1%D1%82%D1%83%D0%B4%D1%96%D1%97-%D0%B7%D0%B5%D1%84%D1%96%D1%80%D0%BD%D0%BE%D1%97-%D1%84%D0%BB%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B8/325793/Alfirka-%D0%86%D0%B2%D0%B0%D0%BD%D0%BE-%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D1%96%D0%B2%D1%81%D1%8C%D0%BA"
@@ -223,6 +223,27 @@
                                 @alfirka_if
                             </a>
                         </div>
+
+                        <!-- Графік роботи -->
+                        <div>
+                            <div class="flex items-center gap-4">
+                                <Clock
+                                    class="h-5 w-5 shrink-0 text-gray-600 dark:text-gray-400"
+                                    aria-hidden="true"
+                                />
+
+                                <h3
+                                    class="font-medium text-gray-900 dark:text-gray-300"
+                                >
+                                    Графік роботи
+                                </h3>
+                            </div>
+
+                            <div class="mt-1 pl-9 space-y-1">
+                                <p>Будні: 9:00–20:00</p>
+                                <p>Сб–Нд: 11:00–20:00</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -239,6 +260,7 @@
 
 <script setup>
 import { Link } from "@inertiajs/vue3";
+import { Clock } from "lucide-vue-next";
 
 import Container from "@/Components/Common/Container.vue";
 import NavLink from "@/Components/UI/NavLink.vue";

@@ -85,6 +85,7 @@ class OrderService
                 'phone' => $data['phone'],
                 'email' => $data['email'],
                 'comment' => $data['comment'] ?? null,
+                'delivery_method' => $data['delivery_method'],
 
                 // Заполняем старые поля первой позицией заказа.
                 // Они остаются для совместимости с прежней структурой.

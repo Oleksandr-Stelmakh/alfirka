@@ -308,23 +308,26 @@
                         >
                             <span>Субота</span>
                             <span class="shrink-0 font-medium">
-                                09:00–18:00
+                                11:00–20:00
                             </span>
                         </li>
 
                         <li
-                            class="flex items-center justify-between gap-4 py-3"
+                            class="flex items-center justify-between gap-4 py-3 border-b border-gray-200 dark:border-gray-700"
                         >
                             <span>Неділя</span>
                             <span class="shrink-0 font-medium">
-                                10:00–18:00
+                                11:00–20:00
                             </span>
                         </li>
                     </ul>
 
-                    <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">
-                        Графік роботи наведено попередньо та потребує
-                        підтвердження.
+                    <p class="mt-10 text-sm text-gray-600 dark:text-gray-400">
+                        Графік роботи уточнюйте по телефону або дивіться в
+                        сторіс, ми інформуємо в інстаграмі та фейсбук.
+                    </p>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                        Бувають форс-мажори.
                     </p>
                 </div>
 
@@ -342,9 +345,14 @@
                         class="mt-4 space-y-3 leading-relaxed text-gray-900 dark:text-gray-400"
                     >
                         <p>
-                            Інформація про способи замовлення, доставку та умови
-                            отримання замовлення буде додана після уточнення у
-                            замовника.
+                            Ви можете оформити замовлення як самoвиніс, так і
+                            відправку новою поштою до вашого населеного пункту.
+                            При оформленні замовлення на сторінці замовлення,
+                            вкажіть бажаний спосіб доставки.
+                        </p>
+                        <p>
+                            При замовлені новою поштою оплата 100% перед
+                            відправкою, так як кожне замовлення індивідуальне.
                         </p>
                     </div>
                 </div>

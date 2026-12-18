@@ -44,6 +44,12 @@ class StoreOrderRequest extends FormRequest
                 'max:1000',
             ],
 
+             'delivery_method' => [
+                'required',
+                'string',
+                'in:pickup,nova_poshta',
+            ],
+
             'items' => [
                 'required',
                 'array',
@@ -95,6 +101,10 @@ class StoreOrderRequest extends FormRequest
 
             // Коментар
             'comment.max' => 'Коментар не повинен перевищувати 1000 символів.',
+
+            // Спосіб доставки
+            'delivery_method.required' => 'Оберіть спосіб доставки.',
+            'delivery_method.in' => 'Оберіть коректний спосіб доставки.',
 
             // Кошик
             'items.required' => 'Кошик порожній.',
